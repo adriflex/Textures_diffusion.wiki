@@ -10,7 +10,7 @@
 
 Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
 
-[Stable diffusion et ControlNet link page] 
+[Use Stable diffusion and ControlNet ‐ French](https://github.com/adriflex/Textures_diffusion/wiki/Use-Stable-diffusion-and-ControlNet-%E2%80%90-French)
 
 ### Avertissement
 
