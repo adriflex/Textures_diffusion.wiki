@@ -1,4 +1,4 @@
-![](https://github.com/AUTOMATIC1111/stable-diffusion-webui/raw/master/screenshot.png)
+![screenshot_500px](https://github.com/adriflex/Textures_diffusion/assets/39615455/496d8062-6a9a-4481-840f-ba4e0ebc9cc4)
 
 Voici quelques étapes pour débuter avec Stable Diffusion et ControlNet :
 
