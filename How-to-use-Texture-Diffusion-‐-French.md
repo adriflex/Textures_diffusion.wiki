@@ -16,7 +16,7 @@ Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
 
 ### Avertissement
 
-WIP ...
+Attention veuillez lire cette page avant d'utiliser ce pluggin : [Disclaimer](https://github.com/adriflex/Textures_diffusion/wiki/Disclamer-%E2%80%90-French)
 
 ### Installation
 
