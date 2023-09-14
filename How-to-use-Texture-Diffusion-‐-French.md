@@ -7,6 +7,8 @@
 
 ### Prérequis 
 
+Version de Blender : 
+* 3.3
 
 Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
 
@@ -18,7 +20,9 @@ WIP ...
 
 ### Installation
 
-WIP ...
+Aller à  `Edit > Preferences > Addons > Install` et selectionner le fichier .zip.
+
+Pour en savoir plus : [Blender manual - Add-ons](https://docs.blender.org/manual/en/latest/editors/preferences/addons.html)
 
 # 🧭 Workflow Overview
 
