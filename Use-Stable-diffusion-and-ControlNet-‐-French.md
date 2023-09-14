@@ -1,3 +1,5 @@
+![](https://github.com/AUTOMATIC1111/stable-diffusion-webui/raw/master/screenshot.png)
+
 Voici quelques étapes pour débuter avec Stable Diffusion et ControlNet :
 
 1. Installer [Automatic 1111](https://github.com/AUTOMATIC1111/stable-diffusion-webui) 
