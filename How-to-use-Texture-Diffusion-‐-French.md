@@ -20,7 +20,7 @@ WIP ...
 
 WIP ...
 
-# Workflow Overview
+# 🧭 Workflow Overview
 
 ## 1. Créer une scène de projection
 
