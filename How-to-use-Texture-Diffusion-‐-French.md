@@ -1,4 +1,4 @@
-# Présentation 
+# 🪣 Présentation 
 
 
 **Texture Diffusion** est un plugin Blender dont le but est de générer une texture de très haute qualité et sur un maximum de surface du mesh grâce à **Stable Diffusion**.
