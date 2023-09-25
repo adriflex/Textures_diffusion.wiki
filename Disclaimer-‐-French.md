@@ -1,4 +1,4 @@
-## Avertissement important : Utilisation expérimentale du plugin Texture diffusion
+## Avertissement important : Utilisation expérimentale du plugin Textures diffusion
 
 Ce plugin Blender est mis à votre disposition en tant qu'outil expérimental, avec aucune garantie expresse ou implicite de fonctionnement, de qualité, ou de fiabilité. L'utilisation de ce plugin est entièrement à vos risques et périls, et son auteur et développeur déclinent toute responsabilité pour tout dommage ou perte résultant de son utilisation.
 
