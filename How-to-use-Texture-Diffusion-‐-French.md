@@ -91,6 +91,8 @@ Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
 
 > 💎 L’upscale peut permettre de produire des textures de très grande résolution.
 
+> 💡 Il faut garder à l’esprit que plus l’objet a **une silhouette lisible**, plus Stable Diffusion pourra générer une image intéressante. En plus du prompt, la forme du mesh est importante. 
+
 ## 5. Créer une scène de shading et régler la projection 
 
 ![create_shading_scene](https://github.com/adriflex/Textures_diffusion/assets/39615455/27e99838-517a-4658-af22-bfd184e8c560)
@@ -148,13 +150,19 @@ Tout ces réglages sont dans un custom group qui est instancier dans le shader d
 
 ![](https://github.com/adriflex/Wiki_images/blob/main/projection_settings_instance.png?raw=true)
 
+Enfin on peut boucher les trous restants en peignant les vertex colors qui seront "en dessous" de toutes les projections.
+
+![](https://github.com/adriflex/Wiki_images/blob/main/vertex_paint.png?raw=true) 
+
 ## 6. Baker la texture final
 
+Une fois le réglage finalisé, on peut baker l’ensemble dans une image. On peut choisir la taille et baker. 
 
-Une fois le réglage finalisé, on peut baker l’ensemble dans une image. On peut choisir la taille et faire bake. Le plugin génère une image avec de la transparence dans les zones non couverte par cette diffusion de textures. 
+![](https://github.com/adriflex/Wiki_images/blob/main/bake_texture.png?raw=true)
 
-Cela peut permettre d’envisager de répéter plusieurs fois le processus et de combiner ces images. Par exemple pour détailler davantage une zone ou bien texturer un object complexe.
+> 💡 Dans l'alpha de l'image est enregistré un masque des zones couvertes par la projection. Si on répète le processus, il peut être utilisé pour combiner plusieurs bake. On peut du coup texturer un model complexe en plusieurs fois.
 
-> 💡Il faut garder à l’esprit que plus l’objet à une silhouette lisible plus stable diffusion pourra générer une image intéressante. Bien que le prompt aide à cela.
+
+
 
 
