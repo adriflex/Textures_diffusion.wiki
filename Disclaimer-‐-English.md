@@ -1,4 +1,4 @@
-## Important Warning: Experimental Use of Blender Add-on Texture Diffusion
+## Important Warning: Experimental Use of Blender Add-on Textures Diffusion
 
 This Blender plugin is provided to you as an experimental tool, with no express or implied warranties of functionality, quality, or reliability. The use of this plugin is entirely at your own risk, and its author and developer disclaim all responsibility for any damage or loss resulting from its use.
 
