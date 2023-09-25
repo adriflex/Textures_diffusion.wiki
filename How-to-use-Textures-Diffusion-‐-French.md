@@ -82,7 +82,7 @@ L’option **symmetry** produit les Masks et les projections d’UVs pour les de
 
 Je ne vais pas trop développer cette étape, car de nombreux tutoriels existent sur YouTube pour générer des images avec Stable Diffusion.
 
-L’idée est de générer une image en mettant une des images de référence dans ControlNet, puis de réaliser un **upscale **(qui peut encore être guidé par ControlNet).
+L’idée est de générer une image en mettant une des images de référence dans ControlNet, puis de réaliser un **upscale** (qui peut encore être guidé par ControlNet).
 
 Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
 
