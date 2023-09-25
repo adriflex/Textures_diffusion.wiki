@@ -85,14 +85,15 @@ Puis faire un upscale (qui peut encore être guidé par ControlNet).
 
 Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
 
-[Use Stable diffusion and ControlNet ‐ French](https://github.com/adriflex/Textures_diffusion/wiki/Use-Stable-diffusion-and-ControlNet-%E2%80%90-French)
+[🗎 Use Stable diffusion and ControlNet ‐ French](https://github.com/adriflex/Textures_diffusion/wiki/Use-Stable-diffusion-and-ControlNet-%E2%80%90-French)
 
-L’upscale peut permettre de produire des textures aillant des détails et une définition rarement vue dans le domaine du texturing.
+> 💎 L’upscale peut permettre de produire des textures de très grande résolution.
 
 ## 5. Créer une scène de shading et régler la projection 
 
+![create_shading_scene](https://github.com/adriflex/Textures_diffusion/assets/39615455/27e99838-517a-4658-af22-bfd184e8c560)
 
-Une fois que l’on a trouvé une image qui nous plaît, on peut renseigner sont chemin dans le champ **img gen** puis cliquer sur **create shading scene**.
+Une fois que l’on a trouvé une image qui nous plaît, on peut renseigner sont chemin dans le champ **img gen** puis cliquer sur **create new shading scene**.
 
 Cette nouvelle scène va permettre de régler et corriger finement l’assemblage de la nouvelle texture. Puis de baker la texture final.
 
@@ -106,7 +107,7 @@ Et avec la collection **tweak projection** on peut replacer la projection préci
 
 Dans cette collection on a une copie de la scène de protection. Cette fois ci avec la texture projeté à travers la caméra via un modifier uv project.
 
-Le but est de déformer manuellement la géométrie pour correspondre à la projection. Puis de recréer une projection d’UV et de transférer ces nouveaux set d’uv layer dans le mesh principale.
+Le but est de déformer manuellement la géométrie pour correspondre à la projection. Puis de recréer une projection d’UV et de transférer ces nouveaux set d’UVs layer dans le mesh principale.
 
 > ⚠️ Finalement le but n’est pas de déformer l’objet mais les uvs de projections pour que la texture s’aligne parfaitement sur les formes de l’objet.
 
