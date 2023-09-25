@@ -61,8 +61,6 @@ Une des maps **Normal** ou **Depth** seule peut suffire pour ControlNet.
 
 Cette étape créé des masques et des UVs projetés du point de vue de la camera pour chaque meshes pour permettre l’assemblage des différentes projection. 
 
-![Masks generated](https://github.com/adriflex/Wiki_images/blob/main/Masks_generated.png?raw=true)
-
 Le bake des masks produits :
 
 * une map noir et blanc de toute la surface visible depuis le point de vue de la caméra (camera occlusion)
