@@ -68,6 +68,8 @@ Le bake des masks produits :
 * une map noir et blanc de toute la surface visible depuis le point de vue de la caméra (camera occlusion)
 * une map noir et blanc décrivant si la surface est perpendiculaire ou non à l’axe de la caméra (facing).
 
+![](https://github.com/adriflex/Wiki_images/blob/main/transfer_uvs.png?raw=true)
+
 La **projection des uvs** produits des nouveaux sets d’UVs layers avec une projection depuis la caméra (project from camera).
 
 ![](https://github.com/adriflex/Wiki_images/blob/main/mask_settings.png?raw=true)
@@ -97,38 +99,54 @@ Une fois que l’on a trouvé une image qui nous plaît, on peut renseigner sont
 
 Cette nouvelle scène va permettre de régler et corriger finement l’assemblage de la nouvelle texture. Puis de baker la texture final.
 
-Pour cela, avec la collection **breakdown** on va pouvoir régler les différents masks et même créer un mask custom.
+La collection **projection tweaks** on peut replacer la projection avec précision, au cas où la génération n’ai pas respecté exactement la forme du mesh.
 
-Et avec la collection **tweak projection** on peut replacer la projection précisément au cas où la génération n’ai pas respecté exactement la forme du mesh.
+Et avec la collection **breakdown** on va pouvoir régler les différents masks et même créer un mask custom.
 
 
 ### La collection projection tweaks
 
+![](https://github.com/adriflex/Wiki_images/blob/main/tweak_proj.gif?raw=true)
 
-Dans cette collection on a une copie de la scène de protection. Cette fois ci avec la texture projeté à travers la caméra via un modifier uv project.
+Dans cette collection on a une copie de la scène de protection. Cette fois ci avec la texture projeté à travers la caméra via un **modifier uv project**.
 
 Le but est de déformer manuellement la géométrie pour correspondre à la projection. Puis de recréer une projection d’UV et de transférer ces nouveaux set d’UVs layer dans le mesh principale.
 
-> ⚠️ Finalement le but n’est pas de déformer l’objet mais les uvs de projections pour que la texture s’aligne parfaitement sur les formes de l’objet.
+> ⚠️ Finalement le but n’est pas de déformer l’objet mais bien les uvs de projections pour que la texture s’aligne parfaitement sur les formes de l’objet.
 
-En sélectionnant un des mesh un bouton **Tweak projection** apparaît.
+En sélectionnant un des mesh un bouton **Edit tweaks** apparaît.
 
 Il permet de basculer en mode edit mode et en texture view. On peut déplacer la géométrie pour la faire correspondre à l’image généré.
 
-Une fois le réglage effectué on peut cliquer sur **transfer tweaked UV**. Cela crée un nouveau set d’UV layer avec la projection depuis la caméra et le transfert au mesh principal.
+Une fois le réglage effectué on peut cliquer sur **Transfer tweaks**. **Cela projette le mesh déformé dans les UVs puis transfert ces UVs sur le mesh final.**
 
 ### La collection breakdown
 
+![](https://github.com/adriflex/Wiki_images/blob/main/breakdown_coll.gif?raw=true)
 
-Dans celle-ci se situe une copie de l’objet pour chaque point de vue créé dans la scène de protection. 
+Dans celle-ci se situe des copies de l’objet pour chaque points de vues créés dans la scène de projection. 
 
-Chacun de ces objets à un shader avec un node group dans lequel on peut régler les map le **camera occlusion**, de **facing** et la **custom map**.
+Chacun de ces objets a un shader avec un node group dans lequel on peut :
 
-Lorsque l’on sélectionne un objet, le bouton **custom mask** apparaît, il permet de rentrer directement en mode texture paint pour peindre ce que l’on veut effacer ou non de cette projection.
+* Activer/Désactiver la symétrie
 
-On peut aussi régler si on veut symétriser la projection et le fondu entre les deux axes.
+![](https://github.com/adriflex/Wiki_images/blob/main/mirror_on-off.gif?raw=true)
 
-Tout ces réglages sont synchronisé avec le mesh principal dans la collection **assembly**.
+* Changer le fondu de la symétrie
+
+![](https://github.com/adriflex/Wiki_images/blob/main/mirror_size.gif?raw=true)
+
+* Ajuster le mask de facing
+
+![](https://github.com/adriflex/Wiki_images/blob/main/facing_mask_tweaks.gif?raw=true)
+
+Lorsque l’on sélectionne un objet, le bouton **Paint custom mask** apparaît, il permet d'entrer directement en mode **Texture paint** pour peindre ce que l’on veut effacer ou non de cette projection.
+
+![](https://github.com/adriflex/Wiki_images/blob/main/paint_custom_mask.gif?raw=true)
+
+Tout ces réglages sont dans un custom group qui est instancier dans le shader du mesh principal dans la collection **Final assembly**.
+
+![](https://github.com/adriflex/Wiki_images/blob/main/projection_settings_instance.png?raw=true)
 
 ## 6. Baker la texture final
 
