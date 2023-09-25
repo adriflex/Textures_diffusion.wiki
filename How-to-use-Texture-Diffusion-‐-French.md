@@ -1,9 +1,10 @@
 # 🪣 Présentation 
 
+![](https://github.com/adriflex/Wiki_images/blob/main/workflow.png?raw=true)
 
 **Texture Diffusion** est un plugin Blender dont le but est de générer une texture de très haute qualité et sur un maximum de surface du mesh grâce à **Stable Diffusion**.
 
-> Attention Stable Diffusion n’est pas intégré au plugin. Il est conseillé d’installer et de ce familiariser avec Stable Diffusion et ControlNet avant d’utiliser le plugin. Ce sont des logiciels open source et gratuit !
+> ⚠️ Stable Diffusion n’est pas intégré au plugin. Il est conseillé d’installer et de ce familiariser avec Stable Diffusion et ControlNet avant d’utiliser le plugin. Ce sont des logiciels **open source** et **gratuit** !
 
 ### Prérequis 
 
@@ -14,40 +15,53 @@ Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
 
 [Use Stable diffusion and ControlNet ‐ French](https://github.com/adriflex/Textures_diffusion/wiki/Use-Stable-diffusion-and-ControlNet-%E2%80%90-French)
 
-### Avertissement
-
-Attention veuillez lire cette page avant d'utiliser ce plugin : [Disclaimer](https://github.com/adriflex/Textures_diffusion/wiki/Disclamer-%E2%80%90-French)
-
 ### Installation
 
 Aller à  `Edit > Preferences > Addons > Install` et selectionner le fichier .zip.
 
 Pour en savoir plus : [Blender manual - Add-ons](https://docs.blender.org/manual/en/latest/editors/preferences/addons.html)
 
+### Avertissement
+
+Attention veuillez lire cette page avant d'utiliser ce plugin : [Disclaimer](https://github.com/adriflex/Textures_diffusion/wiki/Disclamer-%E2%80%90-French)
+
 # 🧭 Workflow Overview
 
 ## 1. Créer une scène de projection
 
+![](https://github.com/adriflex/Wiki_images/blob/main/projection_scene.png?raw=true)
 
 La première étape consiste à créer une images avec plusieurs vues du mesh pour guider la génération via ControlNet. Le bouton create Create new projection scene. Copie l’objet sélectionné dans une nouvelle scène pour créer cette image.
 
-> 👆 Prérequis: Il faut que l’objet soit unwrap dans “UV maps” dans un seul UDIM. L’objet peut avoir un modifier subdivisions surface.
+👆 Prérequis : 
 
-> ⚠️ Attention Stable Diffusion n’est pas intégré au plugin. Il est conseillé d’installer et de ce familiariser avec **Stable Diffusion** et **ControlNet** avant d’utiliser le plugin. Ce sont des logiciels **open source** et **gratuit** !
+* Il faut que l’objet soit unwrap dans “UV maps” dans un seul UDIM. L’objet peut avoir un modifier subdivisions surface.
+
+* Veillez à ce que le mesh soit le plus clean possible. Faites un reset transform, supprimez les materials.
+
+💡 Astuces : 
+
+* Essayer de placer les copies du mesh de manière à se qu'on voient le maximum de surface depuis la caméra. 
+
+* Pour les points de vues les plus importants, mettez le mesh en plus grand pour avoir une meilleur résolution. 
 
 ## 2. Exporter les maps pour ControlNet
 
+![](https://github.com/adriflex/Wiki_images/blob/main/Render_ref_img.png?raw=true)
 
 Une fois la scène prête. Le bouton Render ref images permet de rendre des images pour ControlNet. Une option permet de choisir : Normal, Depth, Beauty. 
 
-> 💡 La map **Normal** ou **Depth** peuvent suffire, elle sont très efficace pour Stable Diffusion. 
+Toutes les images sont enregistrés dans un fichier créé à côté du fichier .blend.
 
-La map **Beauty** rend une image de l’objet dans un éclairage neutre, si l’objet possède déjà une texture, cela peut permettre d’aiguiller le générateur d’image. Utile si on a des intentions précise.
+Une des maps **Normal** ou **Depth** seule peut suffire pour ControlNet. 
+
+> 💡 La map **Beauty** rend une image de l’objet dans un éclairage neutre, **on peut ajouter une texture pour guider le générateur en img to img**.
 
 ## 3. Baker les masks et les uvs
 
+Cette étape créé des masques et des UVs projetés du point de vue de la camera pour chaque meshes pour permettre l’assemblage des différentes projection. 
 
-Cette étape est purement technique et permet l’assemblage des différentes projection sur le mesh final. 
+![Masks generated](https://github.com/adriflex/Wiki_images/blob/main/Masks_generated.png?raw=true)
 
 Le bake des masks produits :
 
