@@ -23,7 +23,7 @@ Pour en savoir plus : [Blender manual - Add-ons](https://docs.blender.org/manual
 
 ### Avertissement
 
-Veuillez lire attentivement cette page : [Disclaimer](https://github.com/adriflex/Textures_diffusion/wiki/Disclamer-%E2%80%90-French)
+Veuillez lire attentivement cette page : [Disclaimer](https://github.com/adriflex/Textures_diffusion/wiki/Disclaimer-%E2%80%90-French)
 
 # 🧭 Workflow Overview
 
