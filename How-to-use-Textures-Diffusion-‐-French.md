@@ -2,7 +2,7 @@
 
 ![workflow.png](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/workflow.png?raw=true)
 
-**Texture Diffusion** est un plugin Blender dont le but est de générer une texture de très haute qualité et sur une grande partie de la surface du mesh grâce à **Stable Diffusion**.
+**Textures Diffusion** est un plugin Blender dont le but est de générer une texture de très haute qualité et sur une grande partie de la surface du mesh grâce à **Stable Diffusion**.
 
 > ⚠️ Stable Diffusion n’est pas intégré au plugin. Il est conseillé d’installer et de vous familiariser avec Stable Diffusion et ControlNet avant d’utiliser le plugin. Ce sont des logiciels **open source** et **gratuits** !
 
