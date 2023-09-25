@@ -1,6 +1,6 @@
 # 🪣 Présentation 
 
-![](https://github.com/adriflex/Wiki_images/blob/main/workflow.png?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/workflow.png?raw=true)
 
 **Texture Diffusion** est un plugin Blender dont le but est de générer une texture de très haute qualité et sur un maximum de surface du mesh grâce à **Stable Diffusion**.
 
@@ -29,7 +29,7 @@ Attention veuillez lire cette page avant d'utiliser ce plugin : [Disclaimer](htt
 
 ## 1. Créer une scène de projection
 
-![](https://github.com/adriflex/Wiki_images/blob/main/projection_scene.png?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/projection_scene.png?raw=true)
 
 La première étape consiste à créer une images avec plusieurs vues du mesh pour guider la génération via ControlNet. Le bouton create Create new projection scene. Copie l’objet sélectionné dans une nouvelle scène pour créer cette image.
 
@@ -47,7 +47,7 @@ La première étape consiste à créer une images avec plusieurs vues du mesh po
 
 ## 2. Exporter les maps pour ControlNet
 
-![](https://github.com/adriflex/Wiki_images/blob/main/Render_ref_img.png?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Render_ref_img.png?raw=true)
 
 Une fois la scène prête. Le bouton Render ref images permet de rendre des images pour ControlNet. Une option permet de choisir : Normal, Depth, Beauty. 
 
@@ -61,7 +61,7 @@ Une des maps **Normal** ou **Depth** seule peut suffire pour ControlNet.
 
 Cette étape créé des masques et des UVs projetés du point de vue de la camera pour chaque meshes pour permettre l’assemblage des différentes projection. 
 
-![Masks generated](https://github.com/adriflex/Wiki_images/blob/main/Masks_generated.png?raw=true)
+![Masks generated](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Masks_generated.png?raw=true)
 
 Le bake des masks produits :
 
@@ -70,15 +70,15 @@ Le bake des masks produits :
 
 ![](https://github.com/adriflex/Wiki_images/blob/main/transfer_uvs.png?raw=true)
 
-La **projection des uvs** produits des nouveaux sets d’UVs layers avec une projection depuis la caméra (project from camera).
+La **projection des uvs** produit des nouveaux sets d’UVs layers avec une projection depuis la caméra (project from camera).
 
-![](https://github.com/adriflex/Wiki_images/blob/main/mask_settings.png?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/mask_settings.png?raw=true)
 
 L’option **symmetry** produit les Masks et les projections d’UVs pour les deux côtés de l’objet. À utiliser uniquement si l’objet est symétrique. Ainsi la génération d’un côté de l’objet pourra être symétrisé. Ce qui permet de couvrir plus de surface.
 
 ## 4. Générer les images sur Stable Diffusion et ControlNet
 
-![](https://github.com/adriflex/Wiki_images/blob/main/stable_diff_gen.png?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/stable_diff_gen.png?raw=true)
 
 Je ne vais pas trop développer cette étape, beaucoup de tutoriel existe sur Youtube pour générer des images avec Stable Diffusion.
 
@@ -95,7 +95,7 @@ Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
 
 ## 5. Créer une scène de shading et régler la projection 
 
-![create_shading_scene](https://github.com/adriflex/Textures_diffusion/assets/39615455/27e99838-517a-4658-af22-bfd184e8c560)
+![create_shading_scene](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/create_shading_scene.png?raw=true)
 
 Une fois que l’on a trouvé une image qui nous plaît, on peut renseigner sont chemin dans le champ **img gen** puis cliquer sur **create new shading scene**.
 
@@ -108,7 +108,7 @@ Et avec la collection **breakdown** on va pouvoir régler les différents masks 
 
 ### La collection projection tweaks
 
-![](https://github.com/adriflex/Wiki_images/blob/main/tweak_proj.gif?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/tweak_proj.gif?raw=true)
 
 Dans cette collection on a une copie de la scène de protection. Cette fois ci avec la texture projeté à travers la caméra via un **modifier uv project**.
 
@@ -124,7 +124,7 @@ Une fois le réglage effectué on peut cliquer sur **Transfer tweaks**. **Cela p
 
 ### La collection breakdown
 
-![](https://github.com/adriflex/Wiki_images/blob/main/breakdown_coll.gif?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/breakdown_coll.gif?raw=true)
 
 Dans celle-ci se situe des copies de l’objet pour chaque points de vues créés dans la scène de projection. 
 
@@ -132,33 +132,33 @@ Chacun de ces objets a un shader avec un node group dans lequel on peut :
 
 * Activer/Désactiver la symétrie
 
-![](https://github.com/adriflex/Wiki_images/blob/main/mirror_on-off.gif?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/mirror_on-off.gif?raw=true)
 
 * Changer le fondu de la symétrie
 
-![](https://github.com/adriflex/Wiki_images/blob/main/mirror_size.gif?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/mirror_size.gif?raw=true)
 
 * Ajuster le mask de facing
 
-![](https://github.com/adriflex/Wiki_images/blob/main/facing_mask_tweaks.gif?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/facing_mask_tweaks.gif?raw=true)
 
 Lorsque l’on sélectionne un objet, le bouton **Paint custom mask** apparaît, il permet d'entrer directement en mode **Texture paint** pour peindre ce que l’on veut effacer ou non de cette projection.
 
-![](https://github.com/adriflex/Wiki_images/blob/main/paint_custom_mask.gif?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/paint_custom_mask.gif?raw=true)
 
 Tout ces réglages sont dans un custom group qui est instancier dans le shader du mesh principal dans la collection **Final assembly**.
 
-![](https://github.com/adriflex/Wiki_images/blob/main/projection_settings_instance.png?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/projection_settings_instance.png?raw=true)
 
 Enfin on peut boucher les trous restants en peignant les vertex colors qui seront "en dessous" de toutes les projections.
 
-![](https://github.com/adriflex/Wiki_images/blob/main/vertex_paint.png?raw=true) 
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/vertex_paint.png?raw=true) 
 
 ## 6. Baker la texture final
 
 Une fois le réglage finalisé, on peut baker l’ensemble dans une image. On peut choisir la taille et baker. 
 
-![](https://github.com/adriflex/Wiki_images/blob/main/bake_texture.png?raw=true)
+![](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/bake_texture.png?raw=true)
 
 > 💡 Dans l'alpha de l'image est enregistré un masque des zones couvertes par la projection. Si on répète le processus, il peut être utilisé pour combiner plusieurs bake. On peut du coup texturer un model complexe en plusieurs fois.
 
