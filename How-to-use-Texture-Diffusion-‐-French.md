@@ -61,22 +61,31 @@ Une des maps **Normal** ou **Depth** seule peut suffire pour ControlNet.
 
 Cette étape créé des masques et des UVs projetés du point de vue de la camera pour chaque meshes pour permettre l’assemblage des différentes projection. 
 
-![Masks](![Masks generated](https://github.com/adriflex/Wiki_images/blob/main/Masks_generated.png?raw=true))
+![Masks generated](https://github.com/adriflex/Wiki_images/blob/main/Masks_generated.png?raw=true)
 
 Le bake des masks produits :
 
 * une map noir et blanc de toute la surface visible depuis le point de vue de la caméra (camera occlusion)
 * une map noir et blanc décrivant si la surface est perpendiculaire ou non à l’axe de la caméra (facing).
 
-La **projection des uvs** produits des nouveaux sets d’uv layers avec une projection depuis la caméra (project from camera).
+La **projection des uvs** produits des nouveaux sets d’UVs layers avec une projection depuis la caméra (project from camera).
 
-L’option **mirror** produit les Mask et les projections d’uv pour les deux côtés de l’objet. À utiliser uniquement si l’objet est symétrique. Ainsi la génération d’un côté de l’objet pourra être symétrisé. Ce qui permet de couvrir plus de surface.
+![](https://github.com/adriflex/Wiki_images/blob/main/mask_settings.png?raw=true)
+
+L’option **symmetry** produit les Masks et les projections d’UVs pour les deux côtés de l’objet. À utiliser uniquement si l’objet est symétrique. Ainsi la génération d’un côté de l’objet pourra être symétrisé. Ce qui permet de couvrir plus de surface.
 
 ## 4. Générer les images sur Stable Diffusion et ControlNet
 
+![](https://github.com/adriflex/Wiki_images/blob/main/stable_diff_gen.png?raw=true)
 
-Je ne vais pas trop développer cette étape, je suis moi même novice et il y a tant à expérimenter.
-Mais simplement, l’idée et de générer une image en mettant une image généré par le plugin. Puis faire un upscale qui peut toujours être guidé par ControlNet.
+Je ne vais pas trop développer cette étape, beaucoup de tutoriel existe sur Youtube pour générer des images avec Stable Diffusion.
+
+L’idée et de générer une image en mettant une des images de référence dans ControlNet. 
+Puis faire un upscale (qui peut encore être guidé par ControlNet).
+
+Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
+
+[Use Stable diffusion and ControlNet ‐ French](https://github.com/adriflex/Textures_diffusion/wiki/Use-Stable-diffusion-and-ControlNet-%E2%80%90-French)
 
 L’upscale peut permettre de produire des textures aillant des détails et une définition rarement vue dans le domaine du texturing.
 
