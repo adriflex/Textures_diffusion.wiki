@@ -29,13 +29,13 @@ Veuillez lire attentivement cette page : [Disclaimer](https://github.com/adrifle
 
 ## 1. Créer une scène de projection
 
-![Render ref](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Render_ref_img.png?raw=true)
-
 La première étape consiste à créer une scène dans laquel nous disposons le model dans plusieurs angles pour guider la génération d'images. 
 
 ![projection scene](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/projection_scene.png?raw=true)
 
 Sélectionnez l'objet et cliquez sur **"Create new projection scene"**. 
+
+![Render ref](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Render_ref_img.png?raw=true)
 
 L'extention ControlNet de Stable Diffusion utilisera un rendu (au choix beauty, depth, normal) de cette scène pour générer une image. 
 
