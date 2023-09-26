@@ -4,12 +4,13 @@
 
 **Textures Diffusion** est un plugin pour Blender qui permet de coloriser et texturer un modèle 3D à partir d'images générés par **Stable Diffusion**.
 
-> ⚠️ Stable Diffusion n’est pas directement intégré au plugin. Il est conseillé de l'installer et de vous familiariser avec Stable Diffusion ainsi que ControlNet avant d’utiliser le plugin. 
-
 ### Prérequis 
 
 Version de Blender : 
 * 3.3
+
+
+> ⚠️ Stable Diffusion n’est pas directement intégré au plugin. Il est conseillé de l'installer et de vous familiariser avec Stable Diffusion ainsi que ControlNet avant d’utiliser le plugin. 
 
 Pour vous aider à installer Stable Diffusion et ControlNet, vous pouvez consulter cette page :
 
