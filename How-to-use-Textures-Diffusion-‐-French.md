@@ -1,8 +1,8 @@
 # 🪣 Présentation 
 
-![workflow.png](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/workflow.png?raw=true)
-
 **Textures Diffusion** est un plugin pour Blender qui permet de coloriser et texturer un modèle 3D à partir d'images générés par **Stable Diffusion**.
+
+![workflow.png](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/workflow.png?raw=true)
 
 ### Prérequis 
 
@@ -32,13 +32,13 @@ Veuillez lire attentivement cette page : [Disclaimer](https://github.com/adrifle
 
 La première étape consiste à créer une scène dans laquel nous disposons le model dans plusieurs angles pour guider la génération d'images. 
 
-![projection scene](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/projection_scene.png?raw=true)
-
 Sélectionnez l'objet et cliquez sur **"Create new projection scene"**. 
 
-![Render ref](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Render_ref_img.png?raw=true)
+![projection scene](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/projection_scene.png?raw=true)
 
 L'extention ControlNet de Stable Diffusion utilisera un rendu (au choix beauty, depth, normal) de cette scène pour générer une image. 
+
+![Render ref](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Render_ref_img.png?raw=true)
 
 👆 Prérequis : 
 
@@ -72,21 +72,21 @@ Toutes les images sont enregistrées dans un dossier créé à côté du fichier
 
 Cette étape crée des masques et des projections d'UVs depuis la camera pour chaque meshes afin de permettre l’assemblage des différentes projection. 
 
-![Masks generated](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Masks_generated.png?raw=true)
-
 Le bake des masks produits :
 
 * Camera Occlusion mask : C'est la surface du model visible depuis la caméra.
 
 * Facing mask : C'est la surface du model qui est perpendiculaire à l’axe de la caméra.
 
-![transfer uvs](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/transfer_uvs.png?raw=true)
+![Masks generated](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Masks_generated.png?raw=true)
 
 Le bouton **Project uvs** produit de nouveaux UVs projeté depuis la vue caméra sur chaque mesh.
 
-![mask settings](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/mask_settings.png?raw=true)
+![transfer uvs](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/transfer_uvs.png?raw=true)
 
 Si le model est symétrique sur l'axe X on peut activer l’option **symmetry**. Ainsi les masques et les UVs seront générés pour chaque côté.
+
+![mask settings](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/mask_settings.png?raw=true)
 
 ## 4. Générer les images sur Stable Diffusion et ControlNet
 
