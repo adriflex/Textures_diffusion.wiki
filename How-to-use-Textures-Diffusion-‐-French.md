@@ -2,16 +2,16 @@
 
 ![workflow.png](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/workflow.png?raw=true)
 
-**Textures Diffusion** est un plugin Blender dont le but est de générer une texture de très haute qualité et sur une grande partie de la surface du mesh grâce à **Stable Diffusion**.
+**Textures Diffusion** est un plugin pour Blender qui permet de coloriser et texturer un modèle 3D à partir d'images générés par **Stable Diffusion**.
 
-> ⚠️ Stable Diffusion n’est pas intégré au plugin. Il est conseillé d’installer et de vous familiariser avec Stable Diffusion et ControlNet avant d’utiliser le plugin. Ce sont des logiciels **open source** et **gratuits** !
+> ⚠️ Stable Diffusion n’est pas directement intégré au plugin. Il est conseillé de l'installer et de vous familiariser avec Stable Diffusion ainsi que ControlNet avant d’utiliser le plugin. 
 
 ### Prérequis 
 
 Version de Blender : 
 * 3.3
 
-Pour installer Stable Diffusion et ControlNet, vous pouvez consulter cette page :
+Pour vous aider à installer Stable Diffusion et ControlNet, vous pouvez consulter cette page :
 
 [Use Stable diffusion and ControlNet ‐ French](https://github.com/adriflex/Textures_diffusion/wiki/Use-Stable-diffusion-and-ControlNet-%E2%80%90-French)
 
@@ -29,68 +29,79 @@ Veuillez lire attentivement cette page : [Disclaimer](https://github.com/adrifle
 
 ## 1. Créer une scène de projection
 
+![Render ref](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Render_ref_img.png?raw=true)
+
+La première étape consiste à créer une scène dans laquel nous disposons le model dans plusieurs angles pour guider la génération d'images. 
+
 ![projection scene](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/projection_scene.png?raw=true)
 
-La première étape consiste à créer une image avec plusieurs vues du mesh pour guider la génération via ControlNet. Le bouton create Create new projection scene. Copie l’objet sélectionné dans une nouvelle scène pour créer cette image.
+Sélectionnez l'objet et cliquez sur **"Create new projection scene"**. 
+
+L'extention ControlNet de Stable Diffusion utilisera un rendu (au choix beauty, depth, normal) de cette scène pour générer une image. 
 
 👆 Prérequis : 
 
-* Il faut que l’objet soit unwrappé dans “UV maps” dans un seul UDIM. L’objet peut avoir un modifier subdivisions surface.
+* Il faut que l’objet soit unwrappé dans un seul UDIM. 
 
-* Veillez à ce que le mesh soit le plus propre possible. Effectuez un reset transform et supprimez les materials.
+* L’objet peut avoir un modifier subdivisions surface.
+
+* Effectuez un reset transform.
 
 💡 Astuces : 
 
-* Essayez de placer les copies du mesh de manière à se qu'on voit le maximum de surface depuis la caméra. 
+* Essayez de placer les copies du model de manière à ce qu'on voit le maximum de surface depuis la caméra (face, profil, dos etc.)
+
+* Si besoin, vous pouvez créer d'autres copies du mesh.
 
 * Pour les points de vues les plus importants, agrandissez le mesh pour obtenir une meilleure résolution.
 
+* Les différentes projections seront superposés les unes sur les autres. Le premier mesh de la liste, le plus important, représente la projection qui sera au dessus. Les suivants seront en dessous et donc seront moins visible.
+
 ## 2. Exporter les maps pour ControlNet
 
-![Render ref](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Render_ref_img.png?raw=true)
+Une fois la scène prête. Le bouton **"Render ref images"** permet de rendre des images pour ControlNet. 
 
-Une fois la scène prête. Le bouton **"Render ref images"** permet de rendre des images pour ControlNet. Une option permet de choisir : Normal, Depth, Beauty. 
+Une option permet de choisir : Normal, Depth, Beauty.
 
 Toutes les images sont enregistrées dans un dossier créé à côté du fichier .blend.
 
-Il est possible que l'une des map **Normal** ou **Depth** soit suffisante pour ControlNet. 
-
-> 💡 La map **Beauty** génère une image de l’objet dans un éclairage neutre, **on peut ajouter une texture pour guider le générateur dans img to img**.
+> 💡 La map **Beauty** génère une image de l’objet dans un éclairage neutre. On peut ajouter une "color texture" pour guider le générateur dans "img to img".
 
 ## 3. Baker les masks et les uvs
 
-Cette étape crée des masques et des UVs projetés depuis le point de vue de la camera pour chaque meshes afin de permettre l’assemblage des différentes projection. 
+Cette étape crée des masques et des projections d'UVs depuis la camera pour chaque meshes afin de permettre l’assemblage des différentes projection. 
 
 ![Masks generated](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/Masks_generated.png?raw=true)
 
 Le bake des masks produits :
 
-* une map noir et blanc de toute la surface visible depuis le point de vue de la caméra (camera occlusion)
-* une map noir et blanc décrivant si la surface est perpendiculaire ou non à l’axe de la caméra (facing).
+* **Camera Occlusion mask : ** C'est la surface du model visible depuis la caméra.
+
+* **Facing mask : ** C'est la surface du model qui est perpendiculaire à l’axe de la caméra.
 
 ![transfer uvs](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/transfer_uvs.png?raw=true)
 
-La **projection des uvs** produit des nouveaux sets d’UVs layers avec une projection depuis la caméra (project from camera).
+Le bouton **Project uvs** produit de nouveaux UVs projeté depuis la vue caméra sur chaque mesh.
 
 ![mask settings](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/mask_settings.png?raw=true)
 
-L’option **symmetry** produit les Masks et les projections d’UVs pour les deux côtés de l’objet. À utiliser uniquement si l’objet est symétrique. Ainsi la génération d’un côté de l’objet pourra être symétrisée. Ce qui permet de couvrir une plus grande surface.
+Si le model est symétrique sur l'axe X on peut activer l’option **symmetry**. Ainsi les masques et les UVs seront générés pour chaque côté.
 
 ## 4. Générer les images sur Stable Diffusion et ControlNet
 
 ![Stable diffusion gen](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/stable_diff_gen.png?raw=true)
 
-Je ne vais pas trop développer cette étape, car de nombreux tutoriels existent sur YouTube pour générer des images avec Stable Diffusion.
+De nombreuses techniques existent et de nouvelles apparaissent régulièrement pour générer des images avec Stable Diffusion. Je vous encourage donc à faire vos propres recherches.
 
-L’idée est de générer une image en mettant une des images de référence dans ControlNet, puis de réaliser un **upscale** (qui peut encore être guidé par ControlNet).
+L’idée est de générer une image décrite par un prompt ainsi qu'une ou plusieurs images de références lu par ControlNet, puis de réaliser un **upscale** de l'image.
 
-Pour installer Stable Diffusion et ControlNet vous pouvez lire cette page :
+Pour vous guider vous pouvez vous référer à cette page :
 
 [🗎 Use Stable diffusion and ControlNet ‐ French](https://github.com/adriflex/Textures_diffusion/wiki/Use-Stable-diffusion-and-ControlNet-%E2%80%90-French)
 
-> 💎 L’upscale peut permettre de produire des textures de très grande résolution.
+> 💎 L’upscale est un outil précieux car il peut permettre de produire des textures de très grande résolution.
 
-> 💡 Il faut garder à l’esprit que plus la **silhouette de l'objet est lisible**, plus Stable Diffusion pourra générer une image intéressante. En plus du prompt, la forme du mesh est importante. 
+> 💡 Il faut garder à l’esprit que plus la **silhouette de l'objet est lisible**, plus Stable Diffusion pourra générer une image pertinente. L'apparence du model à une incidence directe sur le résultat.
 
 ## 5. Créer une scène de shading et régler la projection 
 
@@ -100,7 +111,7 @@ Une fois que l’on a trouvé une image qui nous plaît, on peut renseigner son 
 
 Cette nouvelle scène va permettre de régler et corriger finement l’assemblage de la nouvelle texture, puis de "baker" la texture final.
 
-La collection **"projection tweaks"** on peut replacer la projection avec précision, au cas où la génération n’ait pas respecté exactement la forme du mesh.
+Dans la collection **"projection tweaks"** on peut replacer la projection avec précision, au cas où la génération n’ait pas respecté exactement la forme du mesh.
 
 Et avec la collection **"breakdown"** on va pouvoir régler les différents masks et même créer un masque personnalisé.
 
