@@ -10,9 +10,9 @@ Version de Blender :
 * 3.3
 
 
-> ⚠️ Stable Diffusion n’est pas directement intégré au plugin. Il est conseillé de l'installer et de vous familiariser avec Stable Diffusion ainsi que ControlNet avant d’utiliser le plugin. 
+> ⚠️ Stable Diffusion n’est pas directement intégré au plugin. Il est conseillé de l'installer et de vous familiariser avec Stable Diffusion et ControlNet avant d’utiliser le plugin. 
 
-Pour vous aider à installer Stable Diffusion et ControlNet, vous pouvez consulter cette page :
+Pour débuter vous pouvez consulter cette page :
 
 [Use Stable diffusion and ControlNet ‐ French](https://github.com/adriflex/Textures_diffusion/wiki/Use-Stable-diffusion-and-ControlNet-%E2%80%90-French)
 
