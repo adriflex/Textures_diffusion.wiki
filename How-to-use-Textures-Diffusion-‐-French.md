@@ -76,9 +76,9 @@ Cette étape crée des masques et des projections d'UVs depuis la camera pour ch
 
 Le bake des masks produits :
 
-* **Camera Occlusion mask : ** C'est la surface du model visible depuis la caméra.
+* Camera Occlusion mask : C'est la surface du model visible depuis la caméra.
 
-* **Facing mask : ** C'est la surface du model qui est perpendiculaire à l’axe de la caméra.
+* Facing mask : C'est la surface du model qui est perpendiculaire à l’axe de la caméra.
 
 ![transfer uvs](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/transfer_uvs.png?raw=true)
 
