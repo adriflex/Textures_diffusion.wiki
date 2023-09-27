@@ -157,7 +157,7 @@ Enfin, on peut boucher les trous restants en peignant les **vertex colors** qui 
 
 ![vertex_paint.png](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/vertex_paint.png?raw=true) 
 
-## 6. Bake de la texture final
+## 6. Bake de la texture finale
 
 Une fois le réglage finalisé, on peut choisir la taille de l'image puis bake l’ensemble. 
 
