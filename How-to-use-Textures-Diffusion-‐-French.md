@@ -130,7 +130,8 @@ Une fois le réglage effectués on peut cliquer sur **Transfer tweaks**. Cela cr
 Dans celle-ci, se situent tous les points de vues créés dans la scène de projection. 
 
 ![breakdown_coll](https://github.com/adriflex/wiki_texture_diffusion_images/blob/main/breakdown_coll.gif?raw=true)
-Chacun de ces objets possède un shader avec un node group dans lequel on peut :
+
+Chacun de ces objets possède un shader avec un node group **"proj settings"** dans lequel on peut :
 
 * Activer/Désactiver la symétrie
 
